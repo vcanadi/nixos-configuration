@@ -8,6 +8,7 @@ import qualified Data.Map                    as M
 import           XMonad.Actions.Volume
 import           XMonad.Hooks.FadeInactive
 import           XMonad.Hooks.ManageDocks    hiding (L)
+import           XMonad.Hooks.ManageHelpers (doRectFloat)
 import           XMonad.Layout.NoBorders     (noBorders, smartBorders)
 import           XMonad.Layout.Tabbed
 import           XMonad.Prompt (font, height, amberXPConfig)
@@ -109,20 +110,17 @@ xrandrBoth = (sysCat "Both displays") >> getDisplays >>=
     _      ->  return ()
 
 myConfig xmproc = def
-    { layoutHook =  myLayout
-    , terminal = myTerminal
-    , borderWidth = 20
-    , normalBorderColor = "black"
-    , focusedBorderColor = "#009900"
-    , focusFollowsMouse = False
-    , keys = myKeys
-    , startupHook = sysCat "Xmonad startup hook"
-    -- , logHook = dynamicLogWithPP xmobarPP
-    --       { ppOutput          = hPutStrLn xmproc
-    --       , ppTitle           = xmobarColor "darkgreen"  "" . shorten 20
-    --       , ppHiddenNoWindows = xmobarColor "grey" ""
-    --       }
-    } `additionalKeysP` myAdditionalKeysP
+  { manageHook = manageDocks <+> manageHook def <+> doRectFloat (RationalRect (1%32) (1%16) (1%2) (3%8))
+  , layoutHook =  myLayout
+  , terminal = myTerminal
+  , borderWidth = 20
+  , normalBorderColor = "black"
+  , focusedBorderColor = "#009900"
+  , focusFollowsMouse = False
+  , keys = myKeys
+  , workspaces = ["1.fst", "2.snd" ]
+  , startupHook = sysCat "Xmonad startup hook"
+  } `additionalKeysP` myAdditionalKeysP
   where
 
   myKeys conf = M.fromList $
@@ -159,9 +157,9 @@ myConfig xmproc = def
       , ((mod1Mask .|. shiftMask, xK_quoteleft), shiftToNext)                                            -- ^ Move window to next screen
       ]
       <>
-      -- | Select and move windows between workspaces 1-9
+      -- | Select and move windows between workspaces 1-2
       [((m .|. mod4Mask, k), windows $ f w)
-          | (w, k) <- zip (XMonad.workspaces conf) [xK_1 .. xK_9] -- ^ Over workspace/keys 1-9
+          | (w, k) <- zip (XMonad.workspaces conf) [xK_1 .. xK_2] -- ^ Over workspace/keys 1-2
           , (f, m) <- [(W.greedyView, 0), (W.shift, shiftMask)]] -- ^ Over select/move action
 
   myAdditionalKeysP =
