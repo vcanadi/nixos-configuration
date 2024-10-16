@@ -120,7 +120,6 @@ in
   };
   # system.activationScripts = utils.mkActivationScriptsForUsers [ tmux-nix.tmuxp.userActivationScript ];
   system.stateVersion = "unstable";
-
   # virtualisation = {
   #   virtualbox.host = {
   #     enable = true;

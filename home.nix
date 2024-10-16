@@ -19,13 +19,18 @@ in
       enable = true;
       userEmail = "vito.canadi@gmail.com";
       userName = "Vito Canadi";
-      delta.enable = true;
+      diff-so-fancy = {
+        enable = true;
+        changeHunkIndicators = true;
+        markEmptyLines = true;
+      };
     };
     urxvt = {
       enable = true;
       fonts = ["xft:Bitstream Vera Sans Mono:pixelsize=10"];
       extraConfig = {
         "perl-ext-common" = "resize-font";
+        "bell-style" = "none";
       };
     };
     terminator.enable = true;
@@ -81,12 +86,12 @@ in
     qutebrowser = {
       enable = true;
       extraConfig = builtins.readFile ./modules/qutebrowser/config.py;
-      package = pkgs.qutebrowser.override {
+      package = pkgsStable.qutebrowser.override {
           enableVulkan = false;
         };
     };
-    chromium.enable = true;
-    rofi.enable = true;
+    # chromium.enable = true;
+    # rofi.enable = true;
     feh.enable = true;
   };
   services = {
@@ -95,7 +100,7 @@ in
   manual.manpages.enable = true;
 
   home = {
-    stateVersion = "24.05";
+    stateVersion = "24.11";
     keyboard = {
       layout = "us,hr";
       options = [ "caps:escape" "ctrl:ralt_rctrl" ];

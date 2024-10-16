@@ -9,7 +9,7 @@ let
   '';
 in
 {
-  environment.systemPackages = [ nvidia-offload ];
+  environment.systemPackages = [ ];
   hardware.nvidia = {
     modesetting.enable = true;
     prime = {
@@ -18,6 +18,7 @@ in
       amdgpuBusId = "PCI:8:0:0";
       nvidiaBusId = "PCI:1:0:0";
     };
+    open = true;
     # package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
   # programs.sway = {
@@ -101,6 +102,7 @@ in
       # in "${pkgs.xorg.xmodmap}/bin/xmodmap ${layout}";
 
       windowManager = {
+
         xmonad = {
           enable = true;
           enableContribAndExtras = true;
@@ -122,6 +124,8 @@ in
       '';
 
     };
+
+    xserver.synaptics.palmDetect = true;
 
     # picom = {
     #   enable = true;

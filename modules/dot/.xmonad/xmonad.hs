@@ -33,8 +33,8 @@ sysCat t = void $ runProcessWithInput "systemd-cat"
 
 main = do
   sysCat "Xmonad started"
-  xmproc <- spawnPipe "pkill xmobar; sleep 0.2; source /home/vcanadi/.xmonad/.xmobarrc.sh"
-  xmonad $ ewmhFullscreen $ ewmh $ xmobarProp $ myConfig xmproc
+  -- xmproc <- spawnPipe "pkill xmobar; sleep 0.2; source /home/vcanadi/.xmonad/.xmobarrc.sh"
+  xmonad $ ewmhFullscreen $ ewmh $ xmobarProp $ myConfig "" -- xmproc
 
 getDisplays :: X [String]
 getDisplays = do
@@ -109,7 +109,7 @@ xrandrBoth = (sysCat "Both displays") >> getDisplays >>=
       safeSpawn "xrandr" args
     _      ->  return ()
 
-myConfig xmproc = def
+myConfig _ = def
   { manageHook = manageDocks <+> manageHook def <+> doRectFloat (RationalRect (1%32) (1%16) (1%2) (3%8))
   , layoutHook =  myLayout
   , terminal = myTerminal
@@ -118,7 +118,7 @@ myConfig xmproc = def
   , focusedBorderColor = "#009900"
   , focusFollowsMouse = False
   , keys = myKeys
-  , workspaces = ["1.fst", "2.snd" ]
+  , workspaces = ["1","2"]
   , startupHook = sysCat "Xmonad startup hook"
   } `additionalKeysP` myAdditionalKeysP
   where
@@ -159,7 +159,7 @@ myConfig xmproc = def
       <>
       -- | Select and move windows between workspaces 1-2
       [((m .|. mod4Mask, k), windows $ f w)
-          | (w, k) <- zip (XMonad.workspaces conf) [xK_1 .. xK_2] -- ^ Over workspace/keys 1-2
+          | (w, k) <- zip (XMonad.workspaces conf) [xK_1, xK_2] -- ^ Over workspace/keys 1-2
           , (f, m) <- [(W.greedyView, 0), (W.shift, shiftMask)]] -- ^ Over select/move action
 
   myAdditionalKeysP =

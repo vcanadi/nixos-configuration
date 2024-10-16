@@ -23,7 +23,7 @@ let overlay = final: prev: rec {
 
   # Media player
     vlc
-    spotify
+    mpv
 
   # Misc
     tldr
@@ -31,6 +31,7 @@ let overlay = final: prev: rec {
     lxqt.pavucontrol-qt
     hwinfo ftop pciutils hwdata hardinfo sysstat gotop lm_sensors vnstat lsof psutils entr dconf
     xorg.xkill autorandr xorg.xmodmap xdotool xsel xclip rofi xorg.xinput xrandr-invert-colors
+    xmobar
     jq
     tig
     gitFull
@@ -44,8 +45,6 @@ let overlay = final: prev: rec {
     nodejs
 
   # Haskell
-    haskellPackages.xmobar
-    haskellPackages.hasktags
 
   # Games
     steam
