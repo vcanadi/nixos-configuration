@@ -17,7 +17,7 @@ let overlay = final: prev: rec {
 {
   systemPackages = [
   # Torrent
-    transmission_3-gtk
+    transmission_4-gtk
 
     firefox
 
@@ -29,35 +29,37 @@ let overlay = final: prev: rec {
     tldr
     zip unzip unrar
     lxqt.pavucontrol-qt
-    hwinfo ftop pciutils hwdata hardinfo sysstat gotop lm_sensors vnstat lsof psutils entr dconf
-    xorg.xkill autorandr xorg.xmodmap xdotool xsel xclip rofi xorg.xinput xrandr-invert-colors
-    xmobar
+    sysstat gotop lm_sensors vnstat lsof psutils entr dconf
+    xkill autorandr xmodmap xdotool xsel xclip rofi xinput
     jq
     tig
     gitFull
     wget
 
   # Docs
-    llpp
+    # llpp
 
   # Vim deps
-    ack silver-searcher ctags
-    nodejs
+    ack ripgrep ctags
+    # nodejs
 
   # Haskell
 
   # Games
-    steam
-    godot_4
+    godot-mono
 
   # 3d
     freecad
+    inkscape
 
   # Nix
     cabal2nix
 
   # Arduino
     # arduino-cli
+
+    xmobar
+    ghc
 
   # Android
     # android-studio
@@ -66,11 +68,31 @@ let overlay = final: prev: rec {
     # apksigner
 
   # Virtualization
-    # virt-manager
+    virt-manager
+    # qemu
+    libvirt
+    # looking-glass-client
+    # virtio-win
     # OVMFFull
     # edk2
     # edk2-uefi-shell
     # docker
+
+    # GPU
+    # vulkan-tools
+    # vulkan-loader
+    # glxinfo
+
+  # Guitar
+   guitarix
+
+   python3
+
+   hunspell
+   hunspellDicts.en_US
+
+   wireshark
+   termshark
   ];
   overlays = [overlay];
 }

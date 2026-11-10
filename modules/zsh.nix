@@ -2,38 +2,34 @@
 {
       enable = true;
       history = {
+        append = true;
         extended = true;
         ignoreDups = true;
         size = 10000000;
+        save = 10000000;
+        share = true;
       };
       autosuggestion.enable = true;
       enableCompletion = true;
       defaultKeymap="viins";
-      initExtra = ''
+      initContent = ''
+        precmd() {
+            tmp=$(mktemp ~/.zsh_history.bak.XXXXXX)
+            fc -AI ~/.zsh_history.bak            # append new commands only
+            awk '!seen[$0]++' ~/.zsh_history.bak > "$tmp"
+            command mv "$tmp" ~/.zsh_history.bak  # ignore aliases, overwrite safely
+        }
+        precmd
+
+        # call once on startup
+        precmd
+
         DISABLE_AUTO_UPDATE="false"
         DISABLE_UNTRACKED_FILES_DIRTY="true"
-        HIST_STAMPS="yyyy-mm-dd"
         bindkey "^K" history-substring-search-up
         bindkey "^J" history-substring-search-down
         set -s escape-time 0
-        fqget(){ watch -n -0.5 "cpufreq-info  | grep 'current CPU'"; }
-        fqset(){ for i in $(seq 0 $(($(nproc) - 1))); do; cpufreq-set -c $i -u $1; done; }
         PS1="$PS1<$IN_NIX_SHELL> ";
-        arun(){
-          PROJ="$1"
-          CORE="$2"
-          DEV="$3"
-          echo "PROJ: $1"
-          echo "CORE: $2"
-          echo "DEV: $3"
-          COMPILE_CMD="arduino-cli compile --fqbn arduino:avr:$CORE $HOME/arps/$PROJ"
-          UPLOAD_CMD="arduino-cli upload -p $DEV --fqbn arduino:avr:$CORE $HOME/arps/$PROJ"
-          SERIAL_OUTPUT_CMD="cat $DEV"
-          echo "COMPILE CMD: $COMPILE_CMD"
-          echo "UPLOAD CMD: $UPLOAD_CMD"
-          echo "SERIAL OUTPUT CMD: $SERIAL_OUTPUT_CMD"
-          echo "$HOME/arps/$1/$1.ino" | entr -sr "$COMPILE_CMD; $UPLOAD_CMD && $SERIAL_OUTPUT_CMD"
-        }
       '';
       plugins = [
         {
@@ -42,8 +38,8 @@
         src = pkgs.fetchFromGitHub {
             owner = "chisui";
             repo = "zsh-nix-shell";
-            rev = "v0.4.0";
-            sha256 = "037wz9fqmx0ngcwl9az55fgkipb745rymznxnssr3rx9irb6apzg";
+            rev = "v0.8.0";
+            sha256 = "1lzrn0n4fxfcgg65v0qhnj7wnybybqzs4adz7xsrkgmcsr0ii8b7";
           };
         }
       ];

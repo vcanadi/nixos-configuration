@@ -33,6 +33,7 @@ sysCat t = void $ runProcessWithInput "systemd-cat"
 
 main = do
   sysCat "Xmonad started"
+  spawn "xsetroot -solid black"
   -- xmproc <- spawnPipe "pkill xmobar; sleep 0.2; source /home/vcanadi/.xmonad/.xmobarrc.sh"
   xmonad $ ewmhFullscreen $ ewmh $ xmobarProp $ myConfig "" -- xmproc
 
@@ -77,8 +78,8 @@ myLayout = avoidStruts
 -- | Hardcode relative location of secondary screen
 -- sndDisplayPos = "--right-of"
 -- sndDisplayPos = "--left-of"
-sndDisplayPos = "--above"
--- sndDisplayPos = "--below"
+-- sndDisplayPos = "--above"
+sndDisplayPos = "--below"
 
 -- | Show only on single display
 xrandrSingle dType = getDisplays >>=
@@ -113,9 +114,9 @@ myConfig _ = def
   { manageHook = manageDocks <+> manageHook def <+> doRectFloat (RationalRect (1%32) (1%16) (1%2) (3%8))
   , layoutHook =  myLayout
   , terminal = myTerminal
-  , borderWidth = 20
+  , borderWidth = 10
   , normalBorderColor = "black"
-  , focusedBorderColor = "#009900"
+  , focusedBorderColor = "#00AACC"
   , focusFollowsMouse = False
   , keys = myKeys
   , workspaces = ["1","2"]
@@ -145,14 +146,15 @@ myConfig _ = def
       , ((mod4Mask , xK_period), sendMessage (IncMasterN (-1)))                                          -- ^ Move windows within layout (e.g. in vertical layout, move to right side)
 
       --  | Windows management is moved to tmux so use tmux's modifier for window specific actions on xmonad level
-      , ((mod1Mask , xK_Tab), windows W.focusDown)                                                       -- ^ Select next window
+      , ((mod1Mask, xK_Tab), windows W.focusDown)                                                       -- ^ Select next window
       , ((mod1Mask .|. shiftMask, xK_Tab), windows W.swapDown)                                           -- ^ Move window to next position
-      , ((mod1Mask , xK_p), shellPrompt $ amberXPConfig { font = "xft:Hack:pixelsize=24", height = 40 }) -- ^ Spawn shell menu
-      , ((mod1Mask , xK_semicolon), safeSpawn "rofi" ["-modi", "run", "-show", "drun"])                  -- ^ Spawn rofi
+      , ((mod1Mask, xK_p), shellPrompt $ amberXPConfig { font = "xft:Hack:pixelsize=24", height = 40 }) -- ^ Spawn shell menu
+      , ((mod1Mask, xK_semicolon), safeSpawn "rofi" ["-modi", "run", "-show", "drun"])                  -- ^ Spawn rofi
       , ((mod1Mask, xK_Return), safeSpawn myTerminal [])                                                 -- ^ Open new terminal window
       , ((mod1Mask, xK_q), broadcastMessage ReleaseResources >> restart "xmonad" True)                   -- ^ Reload xmonad
       , ((mod1Mask, xK_space), sendMessage NextLayout)                                                   -- ^ Select different layouts/views
       , ((mod1Mask, xK_t), withFocused $ windows . W.sink)                                               -- ^ Tile current(floating) window
+      , ((mod1Mask, xK_s), safeSpawn "pavucontrol-qt" [])                                                -- ^ Spawn rofi
       , ((mod1Mask, xK_quoteleft),  nextScreen)                                                          -- ^ Select next screens
       , ((mod1Mask .|. shiftMask, xK_quoteleft), shiftToNext)                                            -- ^ Move window to next screen
       ]
@@ -188,4 +190,4 @@ myConfig _ = def
       brightnessInc (BrightnessState f) = BrightnessState $ min (f + 0.05) 1
       brightnessDec (BrightnessState f) = BrightnessState $ max (f - 0.05) 0.1
 
-  myTerminal = "terminator"
+  myTerminal = "alacritty"

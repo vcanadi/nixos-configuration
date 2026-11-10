@@ -17,20 +17,22 @@ c.search.incremental = False
 c.session.lazy_restore = True
 c.qt.highdpi = True
 c.auto_save.session = True
-# config.set('content.headers.user_agent',
-#            'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36',
-#            '*')
 
-# config.set('content.headers.user_agent',
-#            'Mozilla/5.0 ({os_info}) AppleWebKit/{webkit_version} (KHTML, like Gecko) {upstream_browser_key}/118.0.5615.213 Safari/{webkit_version}',
-           # '*.slack.com')
+c.content.headers.user_agent = (
+    "Mozilla/5.0 (X11; Linux x86_64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/137.0.0.0 Safari/537.36"
+)
+c.content.webgl = False
+# c.content.accelerated_canvas = False
+c.qt.args = ["--disable-gpu", "--disable-software-rasterizer"]
+
 
 config.set('content.images', True, 'chrome-devtools://*')
 config.set('content.images', True, 'devtools://*')
 c.content.javascript.can_open_tabs_automatically = False
 c.content.notifications.enabled = True
 c.content.desktop_capture = True
-c.content.site_specific_quirks.skip = ["ua-slack"]
 config.set('content.javascript.enabled', True, 'file://*')
 config.set('content.javascript.enabled', True, 'chrome-devtools://*')
 config.set('content.javascript.enabled', True, 'devtools://*')
@@ -38,6 +40,7 @@ config.set('content.javascript.enabled', True, 'chrome://*/*')
 config.set('content.javascript.enabled', True, 'qute://*/*')
 config.set('content.blocking.enabled', True)
 config.set('content.blocking.method', 'both')
+c.content.blocking.adblock.lists = ['https://easylist.to/easylist/easylist.txt', 'https://easylist.to/easylist/easyprivacy.txt', 'https://easylist-downloads.adblockplus.org/easylistdutch.txt', 'https://easylist-downloads.adblockplus.org/abp-filters-anti-cv.txt', 'https://www.i-dont-care-about-cookies.eu/abp/', 'https://secure.fanboy.co.nz/fanboy-cookiemonster.txt']
 c.content.cookies.accept = 'all'
 c.content.prefers_reduced_motion = True
 
@@ -57,7 +60,7 @@ c.hints.scatter = False
 c.hints.uppercase = False
 c.scrolling.bar = 'always'
 c.spellcheck.languages = ['en-US', 'hr-HR']
-c.statusbar.position = 'top'
+c.statusbar.position = 'bottom'
 c.tabs.background = False
 c.tabs.favicons.scale = 1
 c.tabs.mousewheel_switching = False
@@ -70,7 +73,7 @@ c.tabs.padding = {'bottom': 10, 'left': 5, 'right': 5, 'top': 10}
 c.url.default_page = 'www.startpage.com'
 c.url.searchengines = {'DEFAULT': 'https://google.com/search?q={}'}
 # c.url.searchengines = {'DEFAULT': 'https://duckduckgo.com/?q={}'}
-c.zoom.default = '100%'
+c.zoom.default = '90%'
 c.colors.completion.fg = ['white', 'white', 'white']
 c.colors.completion.odd.bg = '#00444444'
 c.colors.completion.even.bg = '#D0333333'
@@ -119,10 +122,10 @@ config.bind('<Ctrl+Shift+y>', 'hint links spawn --detach mpv --force-window yes 
 config.bind('<Alt+w>', 'tab-close')
 config.bind('<Ctrl+w>', 'None')
 config.bind('B', 'None')
-config.bind('H', 'None')
-config.bind('J', 'None')
-config.bind('K', 'None')
-config.bind('L', 'None')
+config.bind('J', 'scroll-page 0 0.1')
+config.bind('K', 'scroll-page 0 -0.1')
+config.bind('H', 'scroll-page -0.1 0')
+config.bind('L', 'scroll-page 0.1 0')
 config.bind('M', 'None')
 config.bind('O', 'None')
 config.bind('P', 'open --private')
@@ -130,7 +133,6 @@ config.bind('d', 'None')
 config.bind('e', 'move-to-end-of-word')
 config.bind('gi', 'hint inputs')
 
-config.bind('m', 'spawn mpv {url}')
-config.bind('M', 'hint links spawn mpv {hint-url}')
+config.bind('r', 'greasemonkey-reload;; reload')
 config.load_autoconfig(False)
 
