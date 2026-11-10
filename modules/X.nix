@@ -9,7 +9,7 @@ let
   '';
 in
 {
-  environment.systemPackages = [ ];
+  environment.systemPackages = [ nvidia-offload ];
   hardware = {
     nvidia = {
       modesetting.enable = true;
@@ -19,11 +19,9 @@ in
       nvidiaSettings = true;
       prime = {
         offload.enable = true;
-        # sync.enable = true;
         amdgpuBusId = "PCI:9:0:0";
         nvidiaBusId = "PCI:1:0:0";
       };
-      # package = config.boot.kernelPackages.nvidiaPackages.stable;
     };
   };
 
@@ -36,30 +34,6 @@ in
       };
     };
 
-    desktopManager = {
-      # gnome = {
-      #   enable = true;
-      # };
-      # plasma6 = {
-      #   enable = true;
-      #   enableQt5Integration = true;
-      # };
-    };
-
-
-    displayManager = {
-
-      # gdm = {
-      #   wayland = false;
-      #   enable = true;
-      # };
-      # defaultSession = "sway";
-      # sddm = {
-      #   enable = true;
-      #   wayland.enable = false;
-      # };
-    };
-
     xserver = {
       enable = true;
       enableCtrlAltBackspace = true;
@@ -67,9 +41,6 @@ in
       dpi = 110;
       autoRepeatDelay = 220;
       autoRepeatInterval = 1000 / 90;
-      # exportConfiguration = true;
-      # videoDrivers = [ "amdgpu" ];
-      # videoDrivers = [ "nouveau" ];
       videoDrivers = [ "nvidia" ];
 
       xkb = {
@@ -103,18 +74,6 @@ in
         };
       };
 
-      # displayManager.sessionCommands = let
-      #   layout = pkgs.writeText "xkb-layout" ''
-      #       keycode 108 = Shift_L
-
-      #       remove Control = Control_R
-      #       keycode 105 = Control_R NoSymbol Control_R
-      #       keycode 135 = Control_R NoSymbol Control_R
-      #       add Control = Control_R
-
-      #     '';
-      # in "${pkgs.xorg.xmodmap}/bin/xmodmap ${layout}";
-
       windowManager = {
 
         xmonad = {
@@ -139,27 +98,5 @@ in
 
     };
 
-    xserver.synaptics = {
-      palmDetect = true;
-      palmMinZ = 20;
-    };
-
-    picom = {
-      enable = false;
-      vSync = false;
-      # Fading
-      fade = true;
-      fadeDelta = 4;
-      fadeSteps = [ 0.03 0.03 ];
-      # Shadows
-      # shadow = false;
-      # shadowOpacity = 0.6;
-      # shadowOffsets = [ (-3) (-3)];
-      # Transparency / Opacity
-      inactiveOpacity = 0.6;
-      activeOpacity = 1.0;
-      # General settings
-      # backend = "glx";
-    };
   };
 }

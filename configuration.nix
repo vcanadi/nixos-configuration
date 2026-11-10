@@ -1,6 +1,5 @@
 { config, pkgs, ... }:
 let
-  utils = import ./utils.nix config;
   home-manager-config = import ./home.nix;
   tmux-nix = import ./modules/tmux.nix { inherit pkgs; };
 in
@@ -13,7 +12,6 @@ in
    ];
 
   boot = {
-    # blacklistedKernelModules = [ "nouveau" ];
     loader = {
       systemd-boot.enable = true;
       efi = {
@@ -21,20 +19,7 @@ in
       };
       timeout = 2;
     };
-    kernelModules = [
-      "coretemp"
-      "nct6775"
-      "it87"
-      # "vfio"
-      # "vfio-pci"      # VFIO driver for GPU passthrough
-      # "kvm-amd" "vfio-pci" "vfio" "vfio_iommu_type1" "vfio_virqfd" ];
-    ];
-    kernelParams = [
-      # "iommu=pt"               # Enable IOMMU for passthrough (important for VFIO)
-      # "amd_iommu=on"           # If you have an Intel CPU (for AMD, use amd_iommu=on)
-      # "vfio-pci.ids=10de:28e0,10de:22be" # Replace with your NVIDIA GPU's PCI ID (e.g., 10de:2487 for your 4060)
-      "usbcore.autosuspend=-1"
-    ];
+    kernelParams = [ "usbcore.autosuspend=-1" ];
     kernelPackages = pkgs.linuxPackages_latest;
     supportedFilesystems = [ "ext4" "vfat" "ntfs" ];
   };
@@ -69,23 +54,15 @@ in
     overlays = (import ./modules/systemPackages.nix pkgs).overlays;
   };
 
-  location = {
-    latitude = 46.0;
-    longitude = 16.0;
-  };
-
   security.polkit.enable = true;
 
   services = {
-
-    # blueman.enable = true;
     openssh.enable = true;
     pipewire = {
       enable = true;
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      # jack.enable = true;
     };
     printing = {
       enable = true;
@@ -101,9 +78,6 @@ in
 
   networking = {
     networkmanager.enable = true;
-    extraHosts = ''
-      140.82.121.4 github.com
-      '';
   };
 
   programs = {
@@ -124,11 +98,8 @@ in
     graphics = {
       enable = true;
       enable32Bit = true;
-      extraPackages = with pkgs; [ vulkan-tools ];
-      extraPackages32 = with pkgs; [ vulkan-tools  ];
     };
 
-    # bluetooth.enable = true;
     printers = {
       ensureDefaultPrinter = null;
     };
@@ -170,35 +141,8 @@ in
 
   powerManagement = {
     enable = true;
-    cpuFreqGovernor = "powersave";
+    cpuFreqGovernor = "performance";
   };
-  # system.activationScripts = utils.mkActivationScriptsForUsers [ tmux-nix.tmuxp.userActivationScript ];
   system.stateVersion = "25.05";
-  virtualisation = {
-    # virtualbox = {
-    #   host = {
-    #     enable = true;
-    #     # package = pkgs.nixos-stable.pkgs.virtualbox;
-    #     enableHardening = false;
-    #     enableKvm = true;
-    #     enableExtensionPack = true;
-    #     addNetworkInterface = false;
-    #   };
-    #   guest = {
-    #     enable = true;
-    #     dragAndDrop = true;
-    #     clipboard = true;
-    #   };
-    # };
-
-    # libvirtd = {
-    #   enable = true;
-    #   qemu = {
-    #     ovmf.enable = true;
-    #     package = pkgs.qemu_kvm;
-    #   };
-    # };
-  };
-
 }
 
