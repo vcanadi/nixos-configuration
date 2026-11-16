@@ -11,6 +11,7 @@
       slurp
       brightnessctl
       swaylock
+      bemenu
     ];
   };
 

@@ -156,6 +156,7 @@ in
         "Mod1+Shift+grave"  = "move workspace to output next";
         "Mod1+q"            = "reload";
         "Mod4+r"            = "exec ~/.local/bin/display-toggle";
+        "Mod1+p"            = "exec bemenu-run -p '' --nb '#000000' --nf '#cccccc' --fb '#000000' --ff '#ffffff' --hb '#222222' --hf '#ffffff' --fn 'Inconsolata 16' -l 10";
         "Mod4+1"            = "workspace number 1";
         "Mod4+2"            = "workspace number 2";
         "Mod4+Shift+1"      = "move container to workspace number 1";
