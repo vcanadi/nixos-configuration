@@ -64,6 +64,49 @@ in
     };
   };
 
+  programs.waybar = {
+    enable = true;
+    settings = [{
+      position = "top";
+      height = 24;
+      "modules-left"   = [ "sway/workspaces" "disk" "custom/cpu-cores" "cpu" "memory" ];
+      "modules-center" = [];
+      "modules-right"  = [ "sway/language" "clock" ];
+      "clock" = {
+        format = "{:%b %d %a %H:%M}";
+      };
+      "cpu" = {
+        format = "cpu {usage}%";
+        interval = 2;
+      };
+      "memory" = {
+        format = "ram {used:.1f}G";
+        interval = 5;
+      };
+      "custom/cpu-cores" = {
+        exec = "~/.local/bin/waybar-cpu-cores";
+        interval = 2;
+        format = "{}";
+      };
+      "disk" = {
+        format = "disk {used}/{total}";
+        interval = 30;
+      };
+      "sway/language" = {
+        format = "{short}";
+      };
+    }];
+    style = ''
+      * { font-family: Inconsolata; font-size: 20px; min-height: 0; }
+      window#waybar { background: #000000; color: #cccccc; border-bottom: 1px solid #333333; }
+      #workspaces button { padding: 0 8px; color: #666666; border: none; border-radius: 0; background: transparent; }
+      #workspaces button.focused { color: #ffffff; }
+      #clock, #cpu, #memory, #language, #disk { padding: 0 12px; color: #cccccc; }
+      #custom-cpu-cores { padding: 0 12px; letter-spacing: 1px; }
+      #workspaces { margin-right: 8px; }
+    '';
+  };
+
   services.kanshi = {
     enable = true;
     # Profiles auto-activate when matching displays are connected.
@@ -79,14 +122,18 @@ in
 
   wayland.windowManager.sway = {
     enable = true;
+    checkConfig = false;
     wrapperFeatures.gtk = true;
     config = {
       modifier = "Mod1";
       terminal = "alacritty";
       bars = [];
+      startup = [{ command = "pkill waybar; waybar"; always = true; }];
+
+      focus.wrapping = "yes";
 
       input."*" = {
-        xkb_layout = "us,hr";
+        xkb_layout = "vcanadi(us),vcanadi(hr)";
         xkb_options = "caps:escape,grp:rctrl_rshift_toggle";
         repeat_delay = "220";
         repeat_rate = "90";
@@ -96,8 +143,8 @@ in
 
       keybindings = {
         "Mod1+Return"       = "exec alacritty";
-        "Mod1+Tab"          = "focus next";
-        "Mod1+Shift+Tab"    = "move right";
+        "Mod1+Tab"          = "focus next sibling";
+        "Mod1+Shift+Tab"    = "focus prev sibling";
         "Mod1+space"        = "layout toggle split tabbed";
         "Mod1+t"            = "floating toggle";
         "Mod1+s"            = "exec pavucontrol-qt";
@@ -139,6 +186,22 @@ in
       ".inputrc".text = ''
         set editing-mode vi
         '';
+      ".local/bin/waybar-cpu-cores" = {
+        executable = true;
+        text = builtins.readFile ./modules/dot/.local/bin/waybar-cpu-cores;
+      };
+
+      ".config/xkb/symbols/vcanadi".text = ''
+        xkb_symbols "us" {
+          include "us"
+          key <RALT> { [ Shift_L, Shift_R ] };
+        };
+        xkb_symbols "hr" {
+          include "hr"
+          key <RALT> { [ Shift_L, Shift_R ] };
+        };
+      '';
+
       ".local/share/qutebrowser/greasemonkey/yt.js".text = builtins.readFile ./modules/qutebrowser/greasemonkey/yt.js;
       ".local/share/qutebrowser/greasemonkey/ytmusic.js".text = builtins.readFile ./modules/qutebrowser/greasemonkey/ytmusic.js;
     };
