@@ -128,7 +128,10 @@ in
       modifier = "Mod1";
       terminal = "alacritty";
       bars = [];
-      startup = [{ command = "pkill waybar; waybar"; always = true; }];
+      startup = [
+        { command = "pkill waybar; waybar"; always = true; }
+        { command = "~/.local/bin/sway-dim-inactive"; always = true; }
+      ];
 
       focus.wrapping = "yes";
 
@@ -203,6 +206,10 @@ in
       ".local/bin/sway-cycle-output" = {
         executable = true;
         text = builtins.readFile ./modules/dot/.local/bin/sway-cycle-output;
+      };
+      ".local/bin/sway-dim-inactive" = {
+        executable = true;
+        text = builtins.readFile ./modules/dot/.local/bin/sway-dim-inactive;
       };
 
       ".config/xkb/symbols/vcanadi".text = ''
