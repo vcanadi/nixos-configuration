@@ -4,12 +4,13 @@ let
   tmux-nix = import ./modules/tmux.nix { inherit pkgs; };
 in
 {
-  imports = [ # Include the results of the hardware scan.
+  imports = [
     ./hardware-configuration.nix
-    ./modules/X.nix
+    # ./modules/X.nix     # X11 + xmonad — uncomment to switch back
+    ./modules/sway.nix    # Wayland + sway — comment to switch back
     ./modules/users.nix
     <home-manager/nixos>
-   ];
+  ];
 
   boot = {
     loader = {

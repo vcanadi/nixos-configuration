@@ -52,6 +52,71 @@ in
     };
     feh.enable = true;
   };
+
+  systemd.user.services.tmux = {
+    Unit.Description = "tmux session";
+    Install.WantedBy = [ "default.target" ];
+    Service = {
+      Type = "forking";
+      ExecStart = "${pkgs.tmux}/bin/tmux new-session -d -s 0";
+      ExecStop = "";
+      Restart = "no";
+    };
+  };
+
+  services.kanshi = {
+    enable = true;
+    # Profiles auto-activate when matching displays are connected.
+    # Run `wlr-randr` on first boot to find your output names, then fill these in.
+    # profiles = {
+    #   laptop.outputs = [{ criteria = "eDP-1"; }];
+    #   docked.outputs = [
+    #     { criteria = "eDP-1"; position = "0,1080"; }
+    #     { criteria = "HDMI-A-1"; position = "0,0"; }
+    #   ];
+    # };
+  };
+
+  wayland.windowManager.sway = {
+    enable = true;
+    wrapperFeatures.gtk = true;
+    config = {
+      modifier = "Mod1";
+      terminal = "alacritty";
+      bars = [];
+
+      input."*" = {
+        xkb_layout = "us,hr";
+        xkb_options = "caps:escape,grp:rctrl_rshift_toggle";
+        repeat_delay = "220";
+        repeat_rate = "90";
+      };
+
+      output."*".bg = "#000000 solid_color";
+
+      keybindings = {
+        "Mod1+Return"       = "exec alacritty";
+        "Mod1+Tab"          = "focus next";
+        "Mod1+Shift+Tab"    = "move right";
+        "Mod1+space"        = "layout toggle split tabbed";
+        "Mod1+t"            = "floating toggle";
+        "Mod1+s"            = "exec pavucontrol-qt";
+        "Mod1+grave"        = "focus output next";
+        "Mod1+Shift+grave"  = "move workspace to output next";
+        "Mod1+q"            = "reload";
+        "Mod4+1"            = "workspace number 1";
+        "Mod4+2"            = "workspace number 2";
+        "Mod4+Shift+1"      = "move container to workspace number 1";
+        "Mod4+Shift+2"      = "move container to workspace number 2";
+        "Print"             = "exec grim ~/downloads/screenshots/$(date +%Y-%m-%d_%H-%M-%S).png";
+        "XF86MonBrightnessUp"    = "exec brightnessctl set +5%";
+        "XF86MonBrightnessDown"  = "exec brightnessctl set 5%-";
+        "XF86AudioMute"          = "exec pactl set-sink-mute @DEFAULT_SINK@ toggle";
+        "XF86AudioLowerVolume"   = "exec pactl set-sink-volume @DEFAULT_SINK@ -4%";
+        "XF86AudioRaiseVolume"   = "exec pactl set-sink-volume @DEFAULT_SINK@ +4%";
+      };
+    };
+  };
   manual.manpages.enable = true;
 
   home = {
