@@ -143,14 +143,16 @@ in
 
       keybindings = {
         "Mod1+Return"       = "exec alacritty";
-        "Mod1+Tab"          = "focus next sibling";
-        "Mod1+Shift+Tab"    = "focus prev sibling";
+        "Mod1+Tab"          = "exec ~/.local/bin/sway-cycle-focus next";
+        "Mod1+Shift+Tab"    = "exec ~/.local/bin/sway-cycle-focus prev";
         "Mod1+space"        = "layout toggle split tabbed";
         "Mod1+t"            = "floating toggle";
         "Mod1+s"            = "exec pavucontrol-qt";
-        "Mod1+grave"        = "focus output next";
+        "Mod4+grave"        = "exec ~/.local/bin/sway-cycle-output";
+        "Mod1+grave"        = "exec ~/.local/bin/sway-cycle-output";
         "Mod1+Shift+grave"  = "move workspace to output next";
         "Mod1+q"            = "reload";
+        "Mod4+r"            = "exec ~/.local/bin/display-toggle";
         "Mod4+1"            = "workspace number 1";
         "Mod4+2"            = "workspace number 2";
         "Mod4+Shift+1"      = "move container to workspace number 1";
@@ -189,6 +191,18 @@ in
       ".local/bin/waybar-cpu-cores" = {
         executable = true;
         text = builtins.readFile ./modules/dot/.local/bin/waybar-cpu-cores;
+      };
+      ".local/bin/display-toggle" = {
+        executable = true;
+        text = builtins.readFile ./modules/dot/.local/bin/display-toggle;
+      };
+      ".local/bin/sway-cycle-focus" = {
+        executable = true;
+        text = builtins.readFile ./modules/dot/.local/bin/sway-cycle-focus;
+      };
+      ".local/bin/sway-cycle-output" = {
+        executable = true;
+        text = builtins.readFile ./modules/dot/.local/bin/sway-cycle-output;
       };
 
       ".config/xkb/symbols/vcanadi".text = ''
