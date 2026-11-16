@@ -41,7 +41,7 @@ in
 
       # Copy/Paste
         bind p run "xsel -o | tmux load-buffer - ; tmux paste-buffer"
-        bind -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "xclip -i -f -selection primary | xclip -i -selection clipboard"
+        bind -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "xsel -i --clipboard"
 
       # Don't rename after first command
         set -g automatic-rename on

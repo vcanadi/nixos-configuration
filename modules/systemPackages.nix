@@ -9,7 +9,7 @@ pkgs: with pkgs;
     zip unzip unrar
     lxqt.pavucontrol-qt
     sysstat gotop lm_sensors vnstat lsof psutils entr dconf
-    xkill autorandr xmodmap xdotool xsel xclip rofi xinput
+    xkill autorandr xmodmap xsel
     jq
     tig
     gitFull

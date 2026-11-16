@@ -149,7 +149,6 @@ myConfig _ = def
       , ((mod1Mask, xK_Tab), windows W.focusDown)                                                       -- ^ Select next window
       , ((mod1Mask .|. shiftMask, xK_Tab), windows W.swapDown)                                           -- ^ Move window to next position
       , ((mod1Mask, xK_p), shellPrompt $ amberXPConfig { font = "xft:Hack:pixelsize=24", height = 40 }) -- ^ Spawn shell menu
-      , ((mod1Mask, xK_semicolon), safeSpawn "rofi" ["-modi", "run", "-show", "drun"])                  -- ^ Spawn rofi
       , ((mod1Mask, xK_Return), safeSpawn myTerminal [])                                                 -- ^ Open new terminal window
       , ((mod1Mask, xK_q), broadcastMessage ReleaseResources >> restart "xmonad" True)                   -- ^ Reload xmonad
       , ((mod1Mask, xK_space), sendMessage NextLayout)                                                   -- ^ Select different layouts/views
