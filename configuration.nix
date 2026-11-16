@@ -44,6 +44,7 @@ in
       android_sdk.accept_license = true;
       allowUnfree = true;
 
+      permittedInsecurePackages = [ "qutebrowser-3.7.0" ];
       packageOverrides = pkgs : {
         nixos-stable = import <nixos-stable> { config = config.nixpkgs.config; };
         nixpkgs-unstable = import <nixpkgs-unstable> { config = config.nixpkgs.config; };
@@ -127,9 +128,12 @@ in
     useXkbConfig = true;
   };
 
-  home-manager.users = {
-    vcanadi = home-manager-config;
-    root = home-manager-config;
+  home-manager = {
+    useGlobalPkgs = true;
+    users = {
+      vcanadi = home-manager-config;
+      root = home-manager-config;
+    };
   };
 
   nix = {

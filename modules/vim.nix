@@ -110,6 +110,7 @@ let myExtraConfig = ''
     endif
 
 " fzf bindings
+  let g:fzf_layout = { 'down': '40%' }
   map <Leader>r :Files<CR>
 
 " ack binding

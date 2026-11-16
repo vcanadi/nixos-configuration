@@ -30,6 +30,7 @@ pkgs: with pkgs;
     hunspellDicts.en_US
     wireshark
     termshark
+    claude-code
   ];
   overlays = [];
 }

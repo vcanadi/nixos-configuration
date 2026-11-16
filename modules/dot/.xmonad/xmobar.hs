@@ -101,6 +101,5 @@ Config {
             [ ("hr2" , "<fc=#8B0000>⌨ HR</fc>")
             , ("us2" , "<fc=#008B00>⌨ US</fc>")
             ]
-        , Run Com "nvidia-smi" ["--query-gpu=power.draw", "--format=csv,noheader"] "gput" 50
         ]
    }
