@@ -41,7 +41,7 @@ in
           normal = {
             family = "Inconsolata";
           };
-          size = 9.0;
+          size = 12.0;
         };
       };
     };
