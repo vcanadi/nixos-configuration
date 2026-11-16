@@ -76,11 +76,11 @@ in
         format = "{:%b %d %a %H:%M}";
       };
       "cpu" = {
-        format = "cpu {usage}%";
+        format = "🧠 {usage}%";
         interval = 2;
       };
       "memory" = {
-        format = "ram {used:.1f}G";
+        format = "🐏 {used:.1f}G";
         interval = 5;
       };
       "custom/cpu-cores" = {
@@ -97,7 +97,7 @@ in
       };
     }];
     style = ''
-      * { font-family: Inconsolata; font-size: 20px; min-height: 0; }
+      * { font-family: Inconsolata; font-size: 22px; min-height: 0; }
       window#waybar { background: #000000; color: #cccccc; border-bottom: 1px solid #333333; }
       #workspaces button { padding: 0 8px; color: #666666; border: none; border-radius: 0; background: transparent; }
       #workspaces button.focused { color: #ffffff; }
@@ -134,6 +134,7 @@ in
       ];
 
       focus.wrapping = "yes";
+      focus.followMouse = false;
 
       input."*" = {
         xkb_layout = "vcanadi(us),vcanadi(hr)";
@@ -142,7 +143,11 @@ in
         repeat_rate = "90";
       };
 
-      output."*".bg = "#000000 solid_color";
+      output = {
+        "*"        = { bg = "#000000 solid_color"; };
+        "HDMI-A-1" = { position = "0 0"; };
+        "eDP-2"    = { position = "640 2160"; };
+      };
 
       keybindings = {
         "Mod1+Return"       = "exec alacritty";
