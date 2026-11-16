@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+blocks="▁▂▃▄▅▆▇█"
+prev_file="/tmp/.waybar-cpu-cores"
+curr=$(grep "^cpu[0-9]" /proc/stat)
+
+if [ ! -f "$prev_file" ]; then
+  echo "$curr" > "$prev_file"
+  echo "..."
+  exit 0
+fi
+
+prev=$(cat "$prev_file")
+echo "$curr" > "$prev_file"
+
+out=""
+while IFS= read -r line; do
+  name=$(awk '{print $1}' <<< "$line")
+  prev_line=$(grep "^$name " <<< "$prev")
+  c=( $line )
+  p=( $prev_line )
+  ct=$(( c[1]+c[2]+c[3]+c[4]+c[5]+c[6]+c[7]+c[8]+c[9] ))
+  pt=$(( p[1]+p[2]+p[3]+p[4]+p[5]+p[6]+p[7]+p[8]+p[9] ))
+  dt=$(( ct - pt ))
+  di=$(( c[4] - p[4] ))
+  [ "$dt" -le 0 ] && usage=0 || usage=$(( (dt - di) * 100 / dt ))
+  [ "$usage" -gt 100 ] && usage=100
+  idx=$(( usage * 7 / 100 ))
+  out+="${blocks:$(( idx * 3 )):3}"
+done <<< "$curr"
+echo "$out"

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+internal="eDP-2"
+external="HDMI-A-1"
+state_file="/tmp/.display-state"
+
+state=$(cat "$state_file" 2>/dev/null || echo "both")
+
+case "$state" in
+  both)
+    swaymsg output "$external" disable
+    echo "internal" > "$state_file"
+    ;;
+  internal)
+    swaymsg output "$internal" disable
+    swaymsg output "$external" enable
+    echo "external" > "$state_file"
+    ;;
+  external)
+    swaymsg output "$internal" enable
+    swaymsg output "$external" enable
+    echo "both" > "$state_file"
+    ;;
+esac

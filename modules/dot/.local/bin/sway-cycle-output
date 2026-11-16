@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+outputs=$(swaymsg -t get_outputs | jq -r '[.[] | select(.active) | .name] | .[]')
+mapfile -t names <<< "$outputs"
+count=${#names[@]}
+[ "$count" -le 1 ] && exit 0
+
+focused=$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | .name')
+for i in "${!names[@]}"; do
+  if [ "${names[$i]}" = "$focused" ]; then
+    next=$(( (i + 1) % count ))
+    swaymsg "focus output ${names[$next]}"
+    exit 0
+  fi
+done

@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Dim unfocused windows in sway by listening to focus events."""
+import json, subprocess, os, signal
+
+ACTIVE   = 1.0
+INACTIVE = 0.40
+
+PIDFILE = "/tmp/.sway-dim-inactive.pid"
+if os.path.exists(PIDFILE):
+    try:
+        with open(PIDFILE) as f:
+            os.kill(int(f.read().strip()), signal.SIGTERM)
+    except (ProcessLookupError, ValueError, OSError):
+        pass
+with open(PIDFILE, "w") as f:
+    f.write(str(os.getpid()))
+
+def get_tree():
+    return json.loads(subprocess.check_output(["swaymsg", "-t", "get_tree"]))
+
+def walk_windows(node):
+    kids = node.get("nodes", []) + node.get("floating_nodes", [])
+    if not kids and node.get("pid") is not None:
+        yield node
+    for child in kids:
+        yield from walk_windows(child)
+
+def sync_opacities():
+    for win in walk_windows(get_tree()):
+        opacity = ACTIVE if win.get("focused") else INACTIVE
+        subprocess.run(["swaymsg", f"[con_id={win['id']}] opacity {opacity}"],
+                       capture_output=True)
+
+sync_opacities()
+
+proc = subprocess.Popen(
+    ["swaymsg", "-t", "subscribe", "-m", '["window", "workspace"]'],
+    stdout=subprocess.PIPE, text=True
+)
+
+for line in proc.stdout:
+    line = line.strip()
+    if not line:
+        continue
+    try:
+        event = json.loads(line)
+    except json.JSONDecodeError:
+        continue
+    if event.get("change") in ("focus", "init"):
+        sync_opacities()
