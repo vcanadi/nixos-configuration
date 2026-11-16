@@ -8,7 +8,7 @@ pkgs: with pkgs;
     tldr
     zip unzip unrar
     lxqt.pavucontrol-qt
-    sysstat gotop lm_sensors vnstat lsof psutils entr dconf
+    sysstat gotop lm_sensors vnstat lsof psutils entr dconf procps
     xkill autorandr xmodmap xsel
     jq
     tig
