@@ -145,14 +145,14 @@ in
 
       output = {
         "*"        = { bg = "#000000 solid_color"; };
-        "HDMI-A-1" = { position = "0 0"; };
-        "eDP-2"    = { position = "640 2160"; };
+        "DP-2"  = { position = "0 0"; };
+        "eDP-2" = { position = "0 1600"; };
       };
 
       keybindings = {
         "Mod1+Return"       = "exec alacritty";
         "Mod1+Tab"          = "exec ~/.local/bin/sway-cycle-focus next";
-        "Mod1+Shift+Tab"    = "exec ~/.local/bin/sway-cycle-focus prev";
+        "Mod1+Shift+Tab"    = "exec ~/.local/bin/sway-cycle-focus next swap";
         "Mod1+space"        = "layout toggle split tabbed";
         "Mod1+t"            = "floating toggle";
         "Mod1+s"            = "exec pavucontrol-qt";
@@ -161,6 +161,8 @@ in
         "Mod1+Shift+grave"  = "move workspace to output next";
         "Mod1+q"            = "reload";
         "Mod4+r"            = "exec ~/.local/bin/display-toggle";
+        "Mod4+Shift+comma"  = "resize shrink width 80 px";
+        "Mod4+Shift+period" = "resize grow width 80 px";
         "Mod1+p"            = "exec bemenu-run -p '' --nb '#000000' --nf '#cccccc' --fb '#000000' --ff '#ffffff' --hb '#222222' --hf '#ffffff' --fn 'Inconsolata 16' -l 10";
         "Mod4+1"            = "workspace number 1";
         "Mod4+2"            = "workspace number 2";

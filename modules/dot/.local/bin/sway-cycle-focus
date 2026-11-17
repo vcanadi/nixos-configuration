@@ -2,6 +2,7 @@
 import json, subprocess, sys
 
 direction = sys.argv[1] if len(sys.argv) > 1 else "next"
+mode      = sys.argv[2] if len(sys.argv) > 2 else "focus"  # focus | swap
 
 tree = json.loads(subprocess.check_output(["swaymsg", "-t", "get_tree"]))
 
@@ -54,4 +55,7 @@ if focused_id not in ids or len(ids) <= 1:
 idx = ids.index(focused_id)
 next_idx = (idx + 1) % len(ids) if direction == "next" else (idx - 1) % len(ids)
 
-subprocess.run(["swaymsg", f"[con_id={ids[next_idx]}] focus"])
+if mode == "swap":
+    subprocess.run(["swaymsg", f"swap container with con_id {ids[next_idx]}"])
+else:
+    subprocess.run(["swaymsg", f"[con_id={ids[next_idx]}] focus"])
