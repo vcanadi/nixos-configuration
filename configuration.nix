@@ -20,7 +20,11 @@ in
       };
       timeout = 2;
     };
-    kernelParams = [ "usbcore.autosuspend=-1" ];
+    kernelParams = [
+      "usbcore.autosuspend=-1"
+      # Keep HDA codec powered; runtime PM triggers CS35L41 amp "Enable(1) failed: -110"
+      "snd_hda_intel.power_save=0"
+    ];
     kernelPackages = pkgs.linuxPackages_latest;
     supportedFilesystems = [ "ext4" "vfat" "ntfs" ];
   };
@@ -55,6 +59,18 @@ in
     };
     overlays = (import ./modules/systemPackages.nix pkgs).overlays;
   };
+
+  # ROG Strix G713PV: after s2idle resume the Realtek HDA controller hangs
+  # ("CORB reset timeout") and the CS35L41 speaker amps time out.
+  # Re-enumerating the PCI device brings audio back.
+  powerManagement.resumeCommands = ''
+    dev=/sys/bus/pci/devices/0000:09:00.6
+    if [ -e "$dev" ]; then
+      echo 1 > "$dev/remove"
+      sleep 1
+    fi
+    echo 1 > /sys/bus/pci/rescan
+  '';
 
   security.polkit.enable = true;
 
