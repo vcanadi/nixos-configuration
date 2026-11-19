@@ -51,6 +51,7 @@
         scsp = "sc stop";
         scsr = "sc start";
         ns = "nix-shell";
+        tree = "tree -a -I .git";
       };
       sessionVariables = {
         VISUAL = "vim";
