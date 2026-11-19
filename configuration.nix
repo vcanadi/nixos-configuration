@@ -6,8 +6,7 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    # ./modules/X.nix     # X11 + xmonad — uncomment to switch back
-    ./modules/sway.nix    # Wayland + sway — comment to switch back
+    ./modules/sway.nix
     ./modules/users.nix
     <home-manager/nixos>
   ];
