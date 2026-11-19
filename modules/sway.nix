@@ -6,7 +6,6 @@
     extraPackages = with pkgs; [
       wl-clipboard
       wlr-randr
-      kanshi
       grim
       slurp
       brightnessctl

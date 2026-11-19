@@ -9,21 +9,16 @@ pkgs: with pkgs;
     zip unzip unrar
     lxqt.pavucontrol-qt
     sysstat gotop lm_sensors vnstat lsof psutils entr dconf procps
-    xkill autorandr xmodmap xsel
     jq
     tig
-    gitFull
     wget
     ack ripgrep ctags
     godot-mono
     freecad
     inkscape
     cabal2nix
-    xmobar
     ghc
     android-tools
-    virt-manager
-    libvirt
     guitarix
     python3
     hunspell

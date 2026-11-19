@@ -31,8 +31,6 @@ in
         windows = b.attrNames windows';
         withShift = i: windows'.${i};
         mod = "M";
-        tmux-dir = pkgs.copyPathToStore ./tmux;
-        tmux-cpu = ./tmux-plugins/tmux-cpu;
     in
     ''
 
@@ -40,8 +38,8 @@ in
         unbind -a
 
       # Copy/Paste
-        bind p run "xsel -o | tmux load-buffer - ; tmux paste-buffer"
-        bind -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "xsel -i --clipboard"
+        bind p run "wl-paste -n | tmux load-buffer - ; tmux paste-buffer"
+        bind -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel "wl-copy"
 
       # Don't rename after first command
         set -g automatic-rename on
@@ -51,20 +49,14 @@ in
 
       # Status bar
         set -g status-position top
-        set -g status-style "bg=black"
-        set -g status-style "fg=white"
+        set -g status-style "bg=black,fg=white"
         set -g status-interval 2
         set -g status-left-length 30
-        set -g status-style "default"
         set -g status-right "#(cut -d ' ' -f -3 /proc/loadavg) %H:%M %d-%b-%y"
 
       # Status bar's window title colors
-        set -g window-status-style "fg=green"
-        set -g window-status-style "bg=default"
-        set -g window-status-style "default"
-        set -g window-status-current-style "fg=green"
-        set -g window-status-current-style "bg=colour240"
-        set -g window-status-current-style "default"
+        set -g window-status-style "fg=green,bg=default"
+        set -g window-status-current-style "fg=green,bg=colour240"
 
       # Active pane/border fg and bg
         set -g window-style "bg=#DDDDDD"
@@ -80,8 +72,7 @@ in
         set-hook -g pane-focus-in 'select-pane -P bg=default,fg=default'
 
       # Message text
-        set -g message-style "bg=colour235" #base02
-        set -g message-style "fg=colour166" #orange
+        set -g message-style "bg=colour235,fg=colour166" # base02 / orange
 
       # Clock
         set-window-option -g clock-mode-colour green #green
@@ -145,131 +136,4 @@ in
     '';
   };
 
-  # tmuxp = rec {
-    # userActivationScript = user :
-    # let
-    #   userProjPaths = let projsPath = user.home + "/.tmux-projects.nix";
-    #       in if b.pathExists projsPath then import projsPath else [];
-
-    #   userProjTemp = proj: ''
-    #       - window_name: ${proj}
-    #         start_directory: ~/projects/${proj}
-    #         layout: tiled
-    #         panes:
-    #           - vim
-    #           - vim
-    #           - ls
-    #         '';
-    #   userProjs = b.concatStringsSep "\n" (map userProjTemp userProjPaths);
-
-    #   htoprc0 = b.toFile "htoprc0" ''
-    #     fields=48 46 47 49 1
-    #     sort_key=46
-    #     sort_direction=1
-    #     hide_threads=1
-    #     hide_kernel_threads=1
-    #     hide_userland_threads=1
-    #     shadow_other_users=1
-    #     show_thread_names=0
-    #     show_program_path=1
-    #     highlight_base_name=0
-    #     highlight_megabytes=1
-    #     highlight_threads=1
-    #     tree_view=0
-    #     header_margin=1
-    #     detailed_cpu_time=0
-    #     cpu_count_from_zero=0
-    #     update_process_names=0
-    #     account_guest_in_cpu_meter=0
-    #     color_scheme=3
-    #     delay=10
-    #     left_meters=LeftCPUs2 LeftCPUs2
-    #     left_meter_modes=1 3
-    #     right_meters=RightCPUs2 RightCPUs2 Tasks LoadAverage Uptime
-    #     right_meter_modes=1 3 2 2 2
-    #   '';
-
-    #   htoprc1 = b.toFile "htoprc0" ''
-    #     fields=48 46 47 49 1
-    #     sort_key=46
-    #     sort_direction=1
-    #     hide_threads=1
-    #     hide_kernel_threads=1
-    #     hide_userland_threads=1
-    #     shadow_other_users=1
-    #     show_thread_names=0
-    #     show_program_path=1
-    #     highlight_base_name=0
-    #     highlight_megabytes=1
-    #     highlight_threads=1
-    #     tree_view=0
-    #     header_margin=1
-    #     detailed_cpu_time=0
-    #     cpu_count_from_zero=0
-    #     update_process_names=0
-    #     account_guest_in_cpu_meter=0
-    #     color_scheme=3
-    #     delay=10
-    #     left_meters=Memory Swap
-    #     left_meter_modes=1 1
-    #     right_meters=Memory
-    #     right_meter_modes=3
-    #   '';
-
-    #   yamls = {
-    #     main = ''
-    #       session_name: main
-    #       windows:
-    #       - window_name: NixConf
-    #         start_directory: /etc/nix
-    #         layout: tiled
-    #         panes:
-    #           - su
-    #           - su
-    #           - su
-
-    #       ${userProjs}
-    #       '';
-
-    #     monitor = ''
-    #       session_name: monitor
-    #       windows:
-    #       - window_name: monitorwin
-    #         layout: even-horizontal
-    #         shell_command_before:
-    #         - tmux split-window -h
-    #         - tmux split-window -h
-    #         - tmux select-layout even-horizontal
-    #         - tmux select-pane -t 0
-    #         - tmux resize-pane -L 60
-    #         - tmux split-window -v
-    #         - tmux select-pane -t 3
-    #         - tmux resize-pane -R 60
-    #         - tmux split-window -v
-    #         - tmux send -t 0 'HTOPRC=${htoprc0} htop --sort-key=PERCENT_CPU' Enter
-    #         - tmux send -t 1 'HTOPRC=${htoprc1} htop --sort-key=PERCENT_MEM' Enter
-    #         - tmux send -t 3 'nvidia-smi -l 1' Enter
-    #         - tmux send -t 4 'nvtop' Enter
-    #         panes:
-    #         - null
-    #     '';
-    #   };
-    #   cmdCreateProjectYamls = b.concatStringsSep "\n" (
-    #     pkgs.lib.mapAttrsToList (n: yaml:
-    #       let filePath = "tmux_${n}.yml"; in ''
-    #         cp ${b.toFile "tmuxfile" yaml} ${filePath}
-    #         chown ${user.name}:nogroup ${filePath}
-    #       ''
-    #     ) yamls
-    #   );
-    # in ''
-    #   cd ${user.home}
-    #   if [ -d .tmuxp ]; then rm .tmuxp -r; fi
-    #   mkdir .tmuxp
-    #   chown ${user.name}:nogroup .tmuxp
-    #   cd .tmuxp
-    #   ${cmdCreateProjectYamls}
-    # '';
-
-  # };
 }

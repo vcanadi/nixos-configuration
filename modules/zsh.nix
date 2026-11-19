@@ -19,16 +19,11 @@
             awk '!seen[$0]++' ~/.zsh_history.bak > "$tmp"
             command mv "$tmp" ~/.zsh_history.bak  # ignore aliases, overwrite safely
         }
-        precmd
-
-        # call once on startup
-        precmd
 
         DISABLE_AUTO_UPDATE="false"
         DISABLE_UNTRACKED_FILES_DIRTY="true"
         bindkey "^K" history-substring-search-up
         bindkey "^J" history-substring-search-down
-        set -s escape-time 0
         PS1="$PS1<$IN_NIX_SHELL> ";
       '';
       plugins = [
@@ -46,7 +41,7 @@
       oh-my-zsh = {
         enable = true;
         theme = "tjkirch";
-        plugins= [ "common-aliases" "fasd" "git" "git-extras" "man" "systemd" "tmux" "vi-mode" "wd" "history-substring-search" "fzf" ];
+        plugins= [ "common-aliases" "git" "git-extras" "man" "systemd" "tmux" "vi-mode" "wd" "history-substring-search" "fzf" ];
       };
       shellAliases = {
         nixc = "cd /etc/nixos; vim configuration.nix";
@@ -55,22 +50,15 @@
         scr = "sc restart";
         scsp = "sc stop";
         scsr = "sc start";
-        tmux= "tmux -f /etc/tmux.conf";
-        em = "emacs -nw";
-        myxmobar = "xmobar /home/vcanadi/.xmonad/xmobar.hs";
         ns = "nix-shell";
       };
       sessionVariables = {
         VISUAL = "vim";
         EDITOR = "$VISUAL";
         HISTTIMEFORMAT="%d/%m/%y %T ";
-        KEYBOARD_DELAY = "185";
-        KEYBOARD_RATE = "100";
         ALTERNATE_EDITOR = "";
-        WINDOW_MANAGER = "xmonad";
         JAVA_AWT_WM_NONREPARENTING = "1";
         #XKB_DEFAULT_OPTIONS = "caps:escape,grp:rctrl_rshift_toggle,ctrl:ralt_rctrl,terminate:ctrl_alt_bksp";
-        PS1 = "$PS1<$IN_NIX_SHELL> ";
         FZF_BASE = "${pkgs.fzf}/share/fzf";
       };
     }

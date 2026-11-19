@@ -2,7 +2,6 @@
 let
   myNeovim = import ./modules/vim.nix;
   myZsh = import ./modules/zsh.nix;
-  pkgsStable = import <nixos-stable> {};
 in
 {
   programs = {
@@ -31,7 +30,6 @@ in
         markEmptyLines = true;
       };
     };
-    terminator.enable = true;
     neovim = myNeovim { inherit pkgs; };
     alacritty = {
       enable =true;
@@ -50,7 +48,6 @@ in
       enable = true;
       extraConfig = builtins.readFile ./modules/qutebrowser/config.py;
     };
-    feh.enable = true;
   };
 
   systemd.user.services.tmux = {
@@ -105,19 +102,6 @@ in
       #custom-cpu-cores { padding: 0 12px; letter-spacing: 1px; }
       #workspaces { margin-right: 8px; }
     '';
-  };
-
-  services.kanshi = {
-    enable = true;
-    # Profiles auto-activate when matching displays are connected.
-    # Run `wlr-randr` on first boot to find your output names, then fill these in.
-    # profiles = {
-    #   laptop.outputs = [{ criteria = "eDP-1"; }];
-    #   docked.outputs = [
-    #     { criteria = "eDP-1"; position = "0,1080"; }
-    #     { criteria = "HDMI-A-1"; position = "0,0"; }
-    #   ];
-    # };
   };
 
   wayland.windowManager.sway = {
@@ -181,21 +165,9 @@ in
 
   home = {
     stateVersion = "26.05";
-    keyboard = {
-      layout = "us,hr";
-      options = [ "caps:escape" "ctrl:ralt_rctrl" ];
-    };
-
     file =  {
       ".ghci".text = builtins.readFile ./modules/dot/.ghci;
       ".haskeline".text = builtins.readFile ./modules/dot/.haskeline;
-      ".wallpaper".source = ./modules/dot/.wallpaper;
-      ".xmonad/xmobar.hs".text = builtins.readFile ./modules/dot/.xmonad/xmobar.hs;
-      ".xmonad/xmonad.hs".text = builtins.readFile ./modules/dot/.xmonad/xmonad.hs;
-      ".fehbg".text = ''
-        #!/usr/bin/env bash
-        feh --bg-fill --no-fehbg ~/.wallpaper
-      '';
       ".inputrc".text = ''
         set editing-mode vi
         '';
