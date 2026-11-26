@@ -64,7 +64,7 @@ in
   programs.waybar = {
     enable = true;
     settings = [{
-      position = "top";
+      position = "bottom";
       height = 24;
       "modules-left"   = [ "sway/workspaces" "disk" "custom/cpu-cores" "cpu" "memory" ];
       "modules-center" = [];
@@ -95,7 +95,7 @@ in
     }];
     style = ''
       * { font-family: Inconsolata; font-size: 22px; min-height: 0; }
-      window#waybar { background: #000000; color: #cccccc; border-bottom: 1px solid #333333; }
+      window#waybar { background: #000000; color: #cccccc; border-top: 1px solid #333333; }
       #workspaces button { padding: 0 8px; color: #666666; border: none; border-radius: 0; background: transparent; }
       #workspaces button.focused { color: #ffffff; }
       #clock, #cpu, #memory, #language, #disk { padding: 0 12px; color: #cccccc; }
