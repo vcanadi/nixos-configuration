@@ -117,6 +117,21 @@ in
         { command = "~/.local/bin/sway-dim-inactive"; always = true; }
       ];
 
+      colors = {
+        focused = {
+          border = "#2e7d32"; background = "#2e7d32"; text = "#ffffff";
+          indicator = "#66bb6a"; childBorder = "#2e7d32";
+        };
+        focusedInactive = {
+          border = "#1b4d1f"; background = "#1b4d1f"; text = "#cccccc";
+          indicator = "#1b4d1f"; childBorder = "#1b4d1f";
+        };
+        unfocused = {
+          border = "#222222"; background = "#222222"; text = "#888888";
+          indicator = "#222222"; childBorder = "#222222";
+        };
+      };
+
       focus.wrapping = "yes";
       focus.followMouse = false;
 

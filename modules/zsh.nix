@@ -61,5 +61,7 @@
         JAVA_AWT_WM_NONREPARENTING = "1";
         #XKB_DEFAULT_OPTIONS = "caps:escape,grp:rctrl_rshift_toggle,ctrl:ralt_rctrl,terminate:ctrl_alt_bksp";
         FZF_BASE = "${pkgs.fzf}/share/fzf";
+        # oh-my-zsh tmux plugin wraps `tmux` and loads this file (default ~/.tmux.conf, which doesn't exist)
+        ZSH_TMUX_CONFIG = "/etc/tmux.conf";
       };
     }
