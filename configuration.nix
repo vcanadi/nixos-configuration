@@ -19,10 +19,6 @@ in
       };
       timeout = 2;
     };
-    kernelParams = [
-      # Keep HDA codec powered; runtime PM triggers CS35L41 amp "Enable(1) failed: -110"
-      "snd_hda_intel.power_save=0"
-    ];
     kernelPackages = pkgs.linuxPackages_latest;
     supportedFilesystems = [ "ext4" "vfat" "ntfs" ];
   };
@@ -52,22 +48,19 @@ in
     overlays = (import ./modules/systemPackages.nix pkgs).overlays;
   };
 
-  # ROG Strix G713PV: after s2idle resume the Realtek HDA controller hangs
-  # ("CORB reset timeout") and the CS35L41 speaker amps time out.
-  # Re-enumerating the PCI device brings audio back.
-  powerManagement.resumeCommands = ''
-    dev=/sys/bus/pci/devices/0000:09:00.6
-    if [ -e "$dev" ]; then
-      echo 1 > "$dev/remove"
-      sleep 1
-    fi
-    echo 1 > /sys/bus/pci/rescan
-  '';
-
   security.polkit.enable = true;
 
   services = {
     openssh.enable = false;
+
+    # AMD audio coprocessor (1022:15e2) and HD Audio controller (1022:15e3) share
+    # firmware power gating; resuming them in parallel after s2idle hangs the HDA
+    # controller ("CORB reset timeout, CORBRP = 65535", no sound until reboot).
+    # Make them suspend/resume sequentially, as the upstream PCI quirk does:
+    # https://patchew.org/linux/20260606204547.11945-1-david.glushkov@sntiq.com/
+    udev.extraRules = ''
+      ACTION=="add|change", SUBSYSTEM=="pci", ATTR{vendor}=="0x1022", ATTR{device}=="0x15e2|0x15e3", ATTR{power/async}="disabled"
+    '';
     pipewire = {
       enable = true;
       alsa.enable = true;
