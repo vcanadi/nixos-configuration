@@ -18,14 +18,8 @@ c.session.lazy_restore = True
 c.qt.highdpi = True
 c.auto_save.session = True
 
-c.content.headers.user_agent = (
-    "Mozilla/5.0 (X11; Linux x86_64) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/137.0.0.0 Safari/537.36"
-)
 c.content.webgl = False
 # c.content.accelerated_canvas = False
-c.qt.args = ["--disable-gpu", "--disable-software-rasterizer"]
 
 
 config.set('content.images', True, 'chrome-devtools://*')

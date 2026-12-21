@@ -49,6 +49,8 @@ in
   };
 
   security.polkit.enable = true;
+  # Lets PipeWire get realtime scheduling (avoids audio underruns/dropouts)
+  security.rtkit.enable = true;
 
   services = {
     openssh.enable = false;
@@ -60,6 +62,11 @@ in
     # https://patchew.org/linux/20260606204547.11945-1-david.glushkov@sntiq.com/
     udev.extraRules = ''
       ACTION=="add|change", SUBSYSTEM=="pci", ATTR{vendor}=="0x1022", ATTR{device}=="0x15e2|0x15e3", ATTR{power/async}="disabled"
+
+      # The ASMedia USB controller behind the USB-C port doesn't wake from runtime
+      # suspend when something is plugged in: the port sees a partner, but the
+      # device never enumerates (e.g. USB-C headphones). Keep it powered.
+      ACTION=="add|change", SUBSYSTEM=="pci", ATTR{vendor}=="0x1b21", ATTR{device}=="0x242c", ATTR{power/control}="on"
     '';
     pipewire = {
       enable = true;

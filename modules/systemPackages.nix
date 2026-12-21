@@ -1,10 +1,13 @@
 pkgs: with pkgs;
 {
   systemPackages = [
+    busybox
     transmission_4-gtk
     firefox
     vlc
     mpv
+    pear-desktop # YT Music desktop app (built-in ad blocker)
+    librecad # fast DXF viewer/editor (default for .dxf)
     tldr
     zip unzip unrar
     lxqt.pavucontrol-qt
@@ -26,6 +29,7 @@ pkgs: with pkgs;
     wireshark
     termshark
     claude-code
+    feh
   ];
   overlays = [];
 }
