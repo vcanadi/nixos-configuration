@@ -13,13 +13,7 @@ in
   ];
 
   boot = {
-    loader = {
-      systemd-boot.enable = true;
-      efi = {
-        canTouchEfiVariables = true;
-      };
-      timeout = 2;
-    };
+    loader.timeout = 2;
     kernelPackages = pkgs.linuxPackages_latest;
     supportedFilesystems = [ "ext4" "vfat" "ntfs" ];
   };
