@@ -1,6 +1,6 @@
 # Settings specific to this machine: ASUS ROG Strix G713PV
 # (Ryzen 9 7845HX, Radeon 610M + RTX 4060 Laptop).
-{ ... }:
+{ pkgs, ... }:
 {
   # AMD audio coprocessor (1022:15e2) and HD Audio controller (1022:15e3) share
   # firmware power gating; resuming them in parallel after s2idle hangs the HDA
@@ -19,9 +19,17 @@
   # Windows lives on the second NVMe disk (Patriot M.2 P300), with its own EFI
   # partition. HD1b is that partition's handle in the EDK2 UEFI shell (`map -c`),
   # matching PARTUUID 5e4d7885-1d7c-4d95-bb29-9b010b220484.
-  boot.loader.systemd-boot.windows."patriot" = {
-    title = "Windows";
-    efiDeviceHandle = "HD1b";
+  # Not using boot.loader.systemd-boot.windows: it passes "HD1b:EFI\..." without
+  # the leading backslash, and Windows Boot Manager then looks for \BCD instead of
+  # \EFI\Microsoft\Boot\BCD (error 0xc0000098). Same entry, with the full path:
+  boot.loader.systemd-boot = {
+    extraFiles."efi/windows/shell.efi" = "${pkgs.edk2-uefi-shell}/shell.efi";
+    extraEntries."windows_patriot.conf" = ''
+      title Windows
+      efi /efi/windows/shell.efi
+      options -nointerrupt -nomap -noversion HD1b:\EFI\Microsoft\Boot\bootmgfw.efi
+      sort-key o_windows_patriot
+    '';
   };
 
   # Windows keeps the hardware clock in local time.
