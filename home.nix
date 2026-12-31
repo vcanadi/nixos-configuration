@@ -137,7 +137,7 @@ in
 
       input."*" = {
         xkb_layout = "vcanadi(us),vcanadi(hr)";
-        xkb_options = "caps:escape,grp:rctrl_rshift_toggle";
+        xkb_options = "caps:escape,grp:rctrl_rshift_toggle,ctrl:menu_rctrl";
         repeat_delay = "220";
         repeat_rate = "90";
       };
