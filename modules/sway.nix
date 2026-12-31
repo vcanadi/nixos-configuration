@@ -14,13 +14,11 @@
     ];
   };
 
-  # Autologin directly into sway — no greeter UI
+  # Autologin directly into sway — no greeter UI.
+  # The user is set per user, e.g. in users/vcanadi.nix.
   services.greetd = {
     enable = true;
-    settings.default_session = {
-      command = "${pkgs.sway}/bin/sway";
-      user = "vcanadi";
-    };
+    settings.default_session.command = "${pkgs.sway}/bin/sway";
   };
 
   xdg.portal = {

@@ -2,6 +2,8 @@
 # (Ryzen 9 7845HX, Radeon 610M + RTX 4060 Laptop).
 { pkgs, ... }:
 {
+  imports = [ ./users.nix ];
+
   # AMD audio coprocessor (1022:15e2) and HD Audio controller (1022:15e3) share
   # firmware power gating; resuming them in parallel after s2idle hangs the HDA
   # controller ("CORB reset timeout, CORBRP = 65535", no sound until reboot).

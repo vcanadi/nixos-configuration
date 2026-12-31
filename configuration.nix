@@ -6,9 +6,8 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ./machines/strix-g713.nix
+    ./machines/strix-g713
     ./modules/sway.nix
-    ./modules/users.nix
     <home-manager/nixos>
   ];
 
@@ -118,15 +117,13 @@ in
 
   home-manager = {
     useGlobalPkgs = true;
-    users = {
-      vcanadi = home-manager-config;
-      root = home-manager-config;
-    };
+    users.root = home-manager-config;
   };
+
+  users.defaultUserShell = pkgs.zsh;
 
   nix = {
     settings = {
-      trusted-users = [ "vcanadi" ];
       experimental-features = [ "nix-command" "flakes" ];
       auto-optimise-store = true;
     };

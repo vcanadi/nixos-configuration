@@ -1,5 +1,2 @@
 # machine-specific
 hardware-configuration.nix
-
-# sensitive
-modules/users.nix
