@@ -6,7 +6,7 @@ in
 {
   imports = [
     ./hardware-configuration.nix
-    ./machines/strix-g713
+    ./machines/desktopXXL
     ./modules/sway.nix
     <home-manager/nixos>
   ];
