@@ -16,9 +16,13 @@
     ACTION=="add|change", SUBSYSTEM=="pci", ATTR{vendor}=="0x1b21", ATTR{device}=="0x242c", ATTR{power/control}="on"
   '';
 
-  # Windows lives on the second NVMe disk, with its own EFI partition.
-  # Temporary: UEFI shell in the boot menu, to find that partition's device handle.
-  boot.loader.systemd-boot.edk2-uefi-shell.enable = true;
+  # Windows lives on the second NVMe disk (Patriot M.2 P300), with its own EFI
+  # partition. HD1b is that partition's handle in the EDK2 UEFI shell (`map -c`),
+  # matching PARTUUID 5e4d7885-1d7c-4d95-bb29-9b010b220484.
+  boot.loader.systemd-boot.windows."patriot" = {
+    title = "Windows";
+    efiDeviceHandle = "HD1b";
+  };
 
   # Windows keeps the hardware clock in local time.
   time.hardwareClockInLocalTime = true;
