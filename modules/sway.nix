@@ -15,7 +15,7 @@
   };
 
   # Autologin directly into sway — no greeter UI.
-  # The user is set per user, e.g. in users/vcanadi.nix.
+  # The autologin user is set per machine, in machines/<machine>/users.nix.
   services.greetd = {
     enable = true;
     settings.default_session.command = "${pkgs.sway}/bin/sway";

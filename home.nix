@@ -13,15 +13,8 @@ in
       enable = true;
       enableZshIntegration = true;
     };
-    git = {
-      enable = true;
-      settings = {
-        user = {
-          email = "vito.canadi@gmail.com";
-          name = "Vito Canadi";
-        };
-      };
-    };
+    # Name/email are per user, set in machines/<machine>/users.nix
+    git.enable = true;
     diff-so-fancy = {
       enable = true;
       enableGitIntegration = true;
@@ -136,7 +129,7 @@ in
       focus.followMouse = false;
 
       input."*" = {
-        xkb_layout = "vcanadi(us),vcanadi(hr)";
+        xkb_layout = "custom(us),custom(hr)";
         xkb_options = "caps:escape,grp:rctrl_rshift_toggle,ctrl:menu_rctrl";
         repeat_delay = "220";
         repeat_rate = "90";
@@ -207,7 +200,7 @@ in
         text = builtins.readFile ./modules/dot/.local/bin/sway-dim-inactive;
       };
 
-      ".config/xkb/symbols/vcanadi".text = ''
+      ".config/xkb/symbols/custom".text = ''
         xkb_symbols "us" {
           include "us"
           key <RALT> { [ Shift_L, Shift_R ] };
