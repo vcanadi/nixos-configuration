@@ -25,6 +25,57 @@
         bindkey "^K" history-substring-search-up
         bindkey "^J" history-substring-search-down
         PS1="$PS1<$IN_NIX_SHELL> ";
+
+        # tmuxdev <dir>...: open a tmux session with one window per directory, named
+        # after them. Running it again with the same directories goes back to it.
+        tmuxdev() {
+            local d name key i
+            local -a dirs names
+            for d in "$@"; do
+                if [[ ! -d $d ]]; then
+                    echo "tmuxdev: not a directory: $d" >&2
+                    return 1
+                fi
+                dirs+=("''${d:A}")
+                names+=("''${''${d:A:t}:-root}")
+            done
+            if (( ! $#dirs )); then
+                echo "usage: tmuxdev <directory>..." >&2
+                return 1
+            fi
+            key=''${(j.:.)dirs}
+            name=''${(j.+.)names}
+            name=''${name//[.:]/_}               # tmux doesn't allow . and : in names
+            # Name taken by other directories: use the full paths instead
+            if command tmux has-session -t "=$name" 2>/dev/null &&
+               [[ $(command tmux show-options -qv -t "=$name:" @tmuxdev_dirs) != $key ]]; then
+                name=''${''${(j.+.)dirs}//[.:]/_}
+            fi
+            if ! command tmux has-session -t "=$name" 2>/dev/null; then
+                command tmux new-session -d -s "$name" -c "$dirs[1]" -x "$COLUMNS" -y "$LINES" \; \
+                    set-option -t "=$name:" @tmuxdev_dirs "$key" || return
+                for (( i = 1; i <= $#dirs; i++ )); do
+                    d=$dirs[i]
+                    (( i == 1 )) || command tmux new-window -t "=$name:" -c "$d" || break
+                    # One pane on the left, two stacked on the right; focus the left one.
+                    # Without -t, running this inside tmux would split the current pane.
+                    command tmux split-window -t "=$name:" -h -c "$d" \; \
+                        split-window -t "=$name:" -v -c "$d" \; \
+                        select-pane -t "=$name:" -L || break
+                done
+                if (( i <= $#dirs )); then       # don't leave a half-built session
+                    command tmux kill-session -t "=$name"
+                    return 1
+                fi
+                command tmux select-window -t "=$name:^"
+            fi
+            if [[ -n $TMUX ]]; then
+                command tmux switch-client -t "=$name"
+            else
+                command tmux attach-session -t "=$name"
+            fi
+        }
+        compdef _directories tmuxdev
       '';
       plugins = [
         {
@@ -44,7 +95,7 @@
         plugins= [ "common-aliases" "git" "git-extras" "man" "systemd" "tmux" "vi-mode" "wd" "history-substring-search" "fzf" ];
       };
       shellAliases = {
-        nixc = "cd /etc/nixos; vim configuration.nix";
+        nixc = "tmuxdev /etc/nixos";
         nixb = "cd /etc/nixos; nixos-rebuild switch";
         sc = "systemctl";
         scr = "sc restart";
